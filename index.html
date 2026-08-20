@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#13753f"
+    >
+
+    <meta
+        name="mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="default"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="FitEla/Ele"
+    >
+
+    <!-- =====================================================
+         PWA / MANIFEST
+    ====================================================== -->
+
+    <link
+        rel="manifest"
+        href="./manifest.json"
+    >
+
+    <!-- =====================================================
+         ÍCONE DO APLICATIVO
+    ====================================================== -->
+
+    <link
+        rel="icon"
+        type="image/png"
+        sizes="192x192"
+        href="./icons/icon-192.png"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        sizes="192x192"
+        href="./icons/icon-192.png"
+    >
+
+    <title>
+        FitEla/Ele | Treinos Personalizados
+    </title>
+
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="./style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     AUTENTICAÇÃO
+========================================================= -->
+
+<section
+    id="authScreen"
+    class="auth-screen"
+>
+
+    <div class="auth-container">
+
+
+        <!-- =================================================
+             MARCA
+        ================================================== -->
+
+        <div class="brand-area">
+
+            <div class="logo">
+                F
+            </div>
+
+            <div>
+
+                <h1>
+                    FitEla<span>/Ele</span>
+                </h1>
+
+                <p>
+                    Treino inteligente. Evolução constante.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             CONTEÚDO DE AUTENTICAÇÃO
+        ================================================== -->
+
+        <div class="auth-content">
+
+
+            <!-- =================================================
+                 INTRODUÇÃO
+            ================================================== -->
+
+            <div class="auth-intro">
+
+                <span class="tag">
+                    MUSCULAÇÃO PERSONALIZADA
+                </span>
+
+                <h2>
+                    Seu treino deve se adaptar a você.
+                </h2>
+
+                <p>
+                    O FitEla/Ele cria e organiza seu
+                    treinamento de acordo com seu nível,
+                    objetivo, frequência, tempo disponível
+                    e prioridade muscular.
+                </p>
+
+
+                <div class="benefits">
+
+                    <div>
+                        ✓ Treinos personalizados
+                    </div>
+
+                    <div>
+                        ✓ Progressão de carga
+                    </div>
+
+                    <div>
+                        ✓ Histórico de evolução
+                    </div>
+
+                    <div>
+                        ✓ Vídeos dos exercícios
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 CARD DE AUTENTICAÇÃO
+            ================================================== -->
+
+            <div class="auth-card">
+
+
+                <!-- ABAS -->
+
+                <div class="auth-tabs">
+
+                    <button
+                        type="button"
+                        class="auth-tab active"
+                        data-auth-tab="login"
+                    >
+                        Entrar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="auth-tab"
+                        data-auth-tab="signup"
+                    >
+                        Criar conta
+                    </button>
+
+                </div>
+
+
+                <!-- =================================================
+                     LOGIN
+                ================================================== -->
+
+                <form id="loginForm">
+
+                    <h3>
+                        Bem-vindo de volta
+                    </h3>
+
+                    <p class="form-description">
+                        Entre para acessar seus treinos.
+                    </p>
+
+
+                    <label>
+
+                        E-mail
+
+                        <input
+                            id="loginEmail"
+                            type="email"
+                            placeholder="seu@email.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Senha
+
+                        <input
+                            id="loginPassword"
+                            type="password"
+                            placeholder="Sua senha"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </label>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary full"
+                    >
+                        Entrar
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="forgotPassword"
+                        class="text-button"
+                    >
+                        Esqueci minha senha
+                    </button>
+
+                </form>
+
+
+                <!-- =================================================
+                     CADASTRO
+                ================================================== -->
+
+                <form
+                    id="signupForm"
+                    class="hidden"
+                >
+
+                    <h3>
+                        Criar sua conta
+                    </h3>
+
+                    <p class="form-description">
+                        Comece sua jornada no FitEla/Ele.
+                    </p>
+
+
+                    <label>
+
+                        Nome
+
+                        <input
+                            id="signupName"
+                            type="text"
+                            placeholder="Seu nome"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        E-mail
+
+                        <input
+                            id="signupEmail"
+                            type="email"
+                            placeholder="seu@email.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Senha
+
+                        <input
+                            id="signupPassword"
+                            type="password"
+                            placeholder="Mínimo de 6 caracteres"
+                            minlength="6"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </label>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary full"
+                    >
+                        Criar conta
+                    </button>
+
+                </form>
+
+
+                <small class="auth-footer">
+                    Autenticação protegida pelo Supabase.
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     APLICAÇÃO PRINCIPAL
+========================================================= -->
+
+<section
+    id="appScreen"
+    class="hidden"
+>
+
+
+    <!-- =====================================================
+         BARRA SUPERIOR
+    ====================================================== -->
+
+    <header class="topbar">
+
+
+        <button
+            type="button"
+            class="brand-mini"
+            data-view="dashboard"
+        >
+
+            <div class="logo small">
+                F
+            </div>
+
+            <strong>
+                FitEla<span>/Ele</span>
+            </strong>
+
+        </button>
+
+
+        <div class="user-area">
+
+            <span id="currentUserName">
+                Aluno
+            </span>
+
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="btn btn-outline"
+            >
+                Sair
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         LAYOUT
+    ====================================================== -->
+
+    <div class="app-layout">
+
+
+        <!-- =================================================
+             MENU LATERAL
+        ================================================== -->
+
+        <aside class="sidebar">
+
+
+            <button
+                type="button"
+                class="nav-button active"
+                data-view="dashboard"
+            >
+
+                <span>
+                    ⌂
+                </span>
+
+                <small>
+                    Início
+                </small>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="nav-button"
+                data-view="workouts"
+            >
+
+                <span>
+                    🏋
+                </span>
+
+                <small>
+                    Treinos
+                </small>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="nav-button"
+                data-view="history"
+            >
+
+                <span>
+                    ▣
+                </span>
+
+                <small>
+                    Histórico
+                </small>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="nav-button"
+                data-view="progress"
+            >
+
+                <span>
+                    ↗
+                </span>
+
+                <small>
+                    Evolução
+                </small>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="nav-button"
+                data-view="profile"
+            >
+
+                <span>
+                    ◉
+                </span>
+
+                <small>
+                    Perfil
+                </small>
+
+            </button>
+
+
+        </aside>
+
+
+
+        <!-- =================================================
+             CONTEÚDO PRINCIPAL
+        ================================================== -->
+
+        <main id="mainContent"></main>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div
+    id="modal"
+    class="modal hidden"
+>
+
+    <div
+        class="modal-overlay"
+        data-close-modal
+    ></div>
+
+
+    <div
+        id="modalContent"
+        class="modal-box"
+    ></div>
+
+</div>
+
+
+
+<!-- =========================================================
+     TOAST / NOTIFICAÇÕES
+========================================================= -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+
+<!-- =========================================================
+     SUPABASE
+========================================================= -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+></script>
+
+
+<!-- =========================================================
+     SCRIPT PRINCIPAL
+========================================================= -->
+
+<script src="./script.js"></script>
+
+
+
+<!-- =========================================================
+     SERVICE WORKER / PWA
+========================================================= -->
+
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener(
+        "load",
+        function () {
+
+            navigator.serviceWorker
+                .register("./service-worker.js")
+                .then(function (registration) {
+
+                    console.log(
+                        "FitEla/Ele PWA ativo:",
+                        registration.scope
+                    );
+
+                })
+                .catch(function (error) {
+
+                    console.error(
+                        "Erro ao registrar PWA:",
+                        error
+                    );
+
+                });
+
+        }
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>
